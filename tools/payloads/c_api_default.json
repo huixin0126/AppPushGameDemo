@@ -1,0 +1,16 @@
+{
+  "from": "push",
+  "to": {
+    "registration_id": [
+      "160a3797c8128f6af1b"
+    ]
+  },
+  "body": {
+    "platform": "android",
+    "message": {
+      "msg_content": "猫咪饿了-api-default",
+      "title": "api-default"
+    }
+  },
+  "request_id": "api-default"
+}

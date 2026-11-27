@@ -1,0 +1,32 @@
+{
+  "from": "push",
+  "to": {
+    "registration_id": [
+      "160a3797c8128f6af1b"
+    ]
+  },
+  "body": {
+    "platform": "android",
+    "notification": {
+      "android": {
+        "title": "圣诞限定宠物上线 🎄",
+        "alert": "驯鹿咪限时登场，集雪花兑换！",
+        "channel_id": "activity",
+        "style": 3,
+        "big_pic_path": "https://drive.usercontent.google.com/download?id=1M7fzLqEpupXi77zGhXci_0HE3IqbHUFO&export=view",
+        "large_icon": "https://drive.usercontent.google.com/download?id=1XdAQwPzJnmWIo8hsIR4vbrKWzZg32LOe&export=view",
+        "small_icon": "https://drive.usercontent.google.com/download?id=13qL7Qx1lntavpfExygEQd5ljw34f0CxA&export=view",
+        "intent": {
+          "url": "petgame://activity/detail?id=xmas2026"
+        },
+        "extras": {
+          "scene": "n3_killed_fcm"
+        }
+      }
+    },
+    "options": {
+      "time_to_live": 86400
+    }
+  },
+  "request_id": "n3_killed_fcm"
+}

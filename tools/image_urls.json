@@ -1,0 +1,12 @@
+{
+  "_说明": "推送用图片的公网地址（Google Drive，已测：200、不跳转、image/png、与本地文件一致）。key = 文件名去掉 .png",
+  "large_icon": "https://drive.usercontent.google.com/download?id=1XdAQwPzJnmWIo8hsIR4vbrKWzZg32LOe&export=view",
+  "small_icon": "https://drive.usercontent.google.com/download?id=13qL7Qx1lntavpfExygEQd5ljw34f0CxA&export=view",
+  "comeback7": "https://drive.usercontent.google.com/download?id=1yTuUgjrTbRtsreZVchczv3Lx9pAugMzO&export=view",
+  "contest2026": "https://drive.usercontent.google.com/download?id=1zUtMjA0a5t0tc3oPEi9J_lexoRzOpYQm&export=view",
+  "first_charge": "https://drive.usercontent.google.com/download?id=1DA4r-S6NXrrOagkWAbs9nOjyUiq5DpPY&export=view",
+  "maint_1128": "https://drive.usercontent.google.com/download?id=1itkRpAH_shWUCli0Y-ay0bcVPpPKed4h&export=view",
+  "v1_2_0": "https://drive.usercontent.google.com/download?id=1svar6zEVUy17-SFA6GDRymhw712TxY-Z&export=view",
+  "vip_sale": "https://drive.usercontent.google.com/download?id=1gm0iZZpS9vqXP1Qn8MfOXtaxUi7kkYBE&export=view",
+  "xmas2026": "https://drive.usercontent.google.com/download?id=1M7fzLqEpupXi77zGhXci_0HE3IqbHUFO&export=view"
+}

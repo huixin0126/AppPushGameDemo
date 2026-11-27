@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>咪咪的圣诞宝箱</title>
+<!-- 喵喵小屋 开宝箱：两个按钮都打开带 gift 参数的 Deeplink，App 收到后发奖励邮件。说明见 inapp/README.md（限 6KB） -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:linear-gradient(#FFF4E4,#FFDDEA);color:#4A3428;display:flex;align-items:center;justify-content:center;overflow:hidden;user-select:none;-webkit-user-select:none}
+#c{width:100%;max-width:380px;padding:28px 22px 22px;text-align:center;position:relative}
+.t{display:inline-block;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;color:#fff;background:#FF7FA8}
+h1{font-size:24px;font-weight:900;margin:12px 0 6px}
+#s{font-size:14px;color:#8E7468}
+#bx{display:flex;gap:10px;margin:30px 0 26px}
+.b{flex:1;aspect-ratio:1/1.1;border-radius:22px;background:#fffd;box-shadow:0 6px 16px #FF7FA830;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .2s,opacity .3s}
+.b i{font-style:normal;font-size:52px;line-height:1}
+.b u{text-decoration:none;font-size:12px;color:#8E7468;margin-top:8px;font-weight:700}
+.b.w i{animation:w 1.6s ease-in-out infinite}
+.b.w:nth-child(2) i{animation-delay:.2s}.b.w:nth-child(3) i{animation-delay:.4s}
+.b.k i{animation:k .5s 2}
+.b.o{transform:scale(1.12);box-shadow:0 0 0 3px #FFC94A,0 10px 30px #F5A62370}
+.b.d{opacity:.35;transform:scale(.9)}
+@keyframes w{50%{transform:translateY(-6px)}}
+@keyframes k{20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}
+#r{display:none;margin-bottom:18px;animation:p .45s cubic-bezier(.2,1.6,.4,1)}
+#r b{display:block;font-size:56px}#r p{font-size:18px;font-weight:900}#r #m{font-size:13px;font-weight:400;color:#8E7468;margin-top:6px}#r em{font-style:normal;font-size:15px;font-weight:800;color:#F5A623}
+@keyframes p{from{transform:scale(.3);opacity:0}}
+#g{width:100%;border:0;border-radius:18px;padding:14px;font-size:16px;font-weight:900;color:#fff;background:#FF7FA8;box-shadow:0 4px 12px #FF7FA870}
+#g[hidden]{display:none}
+#l{margin-top:12px;font-size:13px;color:#8E7468;background:none;border:0;padding:6px}
+.f{position:absolute;pointer-events:none;font-size:22px;animation:f 1s ease-out forwards}
+@keyframes f{from{transform:scale(.6)}to{transform:translate(var(--x),var(--y)) scale(1.2);opacity:0}}
+#dbg{margin-top:10px;font-size:11px;color:#b08;word-break:break-all}
+</style></head><body>
+<div id="c">
+<span class="t">限时活动 · 圣诞季</span>
+<h1>咪咪的圣诞宝箱 🎄</h1>
+<p id="s">三个宝箱里藏着限定装扮，选一个打开吧！</p>
+<div id="bx"><div class="b w"><i>🎁</i><u>点我</u></div><div class="b w"><i>🎁</i><u>点我</u></div><div class="b w"><i>🎁</i><u>点我</u></div></div>
+<div id="r"><b>🧣</b><p>圣诞围巾装扮</p><em>＋ 🪙 500 金币</em><p id="m">奖励会放进邮箱，记得去领取哦</p></div>
+<button id="g" hidden>去邮箱领取 →</button>
+<button id="l" hidden>稍后再领</button>
+<p id="dbg"></p>
+</div>
+<script>
+// 奖励：邮件标题|金币|装扮（App 从 Deeplink 的 gift 参数读取）
+var GIFT="?gift="+encodeURIComponent("圣诞宝箱奖励|500|🧣");
+// 优先用控制台注入的 MTPushSdk；没有时退回 SDK 的 EngageLab.postMessage；都没有 = 浏览器预览
+function send(ev,url){var S=window.MTPushSdk,E=window.EngageLab,m=JSON.stringify({type:url?2:3,action:url||""});
+if(S)url?S.openDeeplink(ev,url):S.close(ev);else if(E&&E.postMessage)E.postMessage(m);else $("dbg").textContent="[预览] "+m}
+function $(i){return document.getElementById(i)}
+var done=0,bs=document.querySelectorAll(".b");
+function burst(el){var r=el.getBoundingClientRect(),c=$("c").getBoundingClientRect(),e="✨🪙💖⭐🪙✨".match(/./gu);
+e.forEach(function(x,i){var s=document.createElement("span"),a=Math.PI*2*i/e.length;s.className="f";s.textContent=x;
+s.style.left=r.left-c.left+r.width/2-11+"px";s.style.top=r.top-c.top+r.height/2-11+"px";
+s.style.setProperty("--x",Math.round(Math.cos(a)*80)+"px");s.style.setProperty("--y",Math.round(Math.sin(a)*80)+"px");
+$("c").appendChild(s);setTimeout(function(){s.remove()},1000)})}
+bs.forEach(function(b){b.onclick=function(){if(done)return;done=1;
+bs.forEach(function(o){o.classList.remove("w");if(o!=b)o.classList.add("d")});
+b.classList.add("k");$("s").textContent="宝箱在晃动……";
+setTimeout(function(){b.classList.remove("k");b.classList.add("o");b.querySelector("i").textContent="🧣";b.querySelector("u").textContent="获得！";
+burst(b);$("s").textContent="恭喜！咪咪获得了限定装扮";$("r").style.display="block";$("g").hidden=false;$("l").hidden=false},1000)}});
+$("g").onclick=function(e){send(e,"gamedemo://app/mail"+GIFT)};
+$("l").onclick=function(e){send(e,"gamedemo://app/event"+GIFT)};
+</script></body></html>
