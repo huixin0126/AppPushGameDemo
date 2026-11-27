@@ -1,0 +1,28 @@
+{
+  "from": "push",
+  "to": {
+    "alias": [
+      "player_1001"
+    ]
+  },
+  "body": {
+    "platform": "android",
+    "notification": {
+      "android": {
+        "title": "圣诞活动上线 🎄（App 被杀）",
+        "alert": "经 FCM 送达 · 看看进不进 activity 渠道",
+        "channel_id": "activity",
+        "intent": {
+          "url": "petgame://activity/detail?id=xmas2026"
+        },
+        "extras": {
+          "scene": "ch6_activity_fcm"
+        }
+      }
+    },
+    "options": {
+      "time_to_live": 86400
+    }
+  },
+  "request_id": "ch6_activity_fcm"
+}

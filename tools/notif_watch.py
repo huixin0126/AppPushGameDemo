@@ -4,6 +4,7 @@
 
 前提：已经用 desk_rec.py start 开始录屏，App 已杀掉（或在后台 / 前台，按场景）。
 """
+import os
 import subprocess
 import sys
 import time
@@ -52,6 +53,11 @@ def main(out_dir, key, wait=300):
     t.screenshot(out / "1_notification.png")
     note("已展开通知栏并截图")
     time.sleep(2)
+    if os.environ.get("EXPAND_NOTIF"):  # 点通知右边的 ⌄ 展开长文本 / 收件箱样式，停 4 秒给观众看
+        t.adb("shell", "input", "tap", "970", "433")
+        time.sleep(4)
+        t.screenshot(out / "1b_expanded.png")
+        note("展开通知看完整内容")
     if not t.tap_text(key, timeout=10):
         note(f"通知栏里找不到“{key}”，没点到")
         return finish(out, log)

@@ -1,0 +1,31 @@
+{
+  "from": "push",
+  "to": {
+    "alias": [
+      "player_1001"
+    ]
+  },
+  "body": {
+    "platform": "android",
+    "notification": {
+      "android": {
+        "title": "VIP 专属折扣",
+        "alert": "本周礼包 8 折 · 渠道 marketing（营销通知）",
+        "channel_id": "marketing",
+        "intent": {
+          "url": "petgame://activity/detail?id=vip_sale"
+        },
+        "extras": {
+          "scene": "ch3_marketing"
+        }
+      }
+    },
+    "options": {
+      "time_to_live": 86400,
+      "third_party_channel": {
+        "distribution_new": "mtpush"
+      }
+    }
+  },
+  "request_id": "ch3_marketing"
+}

@@ -1,0 +1,31 @@
+{
+  "from": "push",
+  "to": {
+    "alias": [
+      "player_1001"
+    ]
+  },
+  "body": {
+    "platform": "android",
+    "notification": {
+      "android": {
+        "title": "购买成功（第二次）",
+        "alert": "营销通知关了，交易通知照样收到",
+        "channel_id": "trade",
+        "intent": {
+          "url": "petgame://order/list"
+        },
+        "extras": {
+          "scene": "ch5_trade_off"
+        }
+      }
+    },
+    "options": {
+      "time_to_live": 86400,
+      "third_party_channel": {
+        "distribution_new": "mtpush"
+      }
+    }
+  },
+  "request_id": "ch5_trade_off"
+}

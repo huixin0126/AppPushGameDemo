@@ -1,0 +1,31 @@
+{
+  "from": "push",
+  "to": {
+    "alias": [
+      "player_1001"
+    ]
+  },
+  "body": {
+    "platform": "android",
+    "notification": {
+      "android": {
+        "title": "圣诞活动上线 🎄",
+        "alert": "驯鹿咪限时登场 · 渠道 activity（活动通知）",
+        "channel_id": "activity",
+        "intent": {
+          "url": "petgame://activity/detail?id=xmas2026"
+        },
+        "extras": {
+          "scene": "ch2_activity"
+        }
+      }
+    },
+    "options": {
+      "time_to_live": 86400,
+      "third_party_channel": {
+        "distribution_new": "mtpush"
+      }
+    }
+  },
+  "request_id": "ch2_activity"
+}

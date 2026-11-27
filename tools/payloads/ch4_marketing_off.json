@@ -1,0 +1,31 @@
+{
+  "from": "push",
+  "to": {
+    "alias": [
+      "player_1001"
+    ]
+  },
+  "body": {
+    "platform": "android",
+    "notification": {
+      "android": {
+        "title": "VIP 专属折扣（第二次）",
+        "alert": "营销通知已关闭 · 这条应该看不到",
+        "channel_id": "marketing",
+        "intent": {
+          "url": "petgame://activity/detail?id=vip_sale"
+        },
+        "extras": {
+          "scene": "ch4_marketing_off"
+        }
+      }
+    },
+    "options": {
+      "time_to_live": 86400,
+      "third_party_channel": {
+        "distribution_new": "mtpush"
+      }
+    }
+  },
+  "request_id": "ch4_marketing_off"
+}

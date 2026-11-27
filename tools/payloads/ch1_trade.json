@@ -1,0 +1,31 @@
+{
+  "from": "push",
+  "to": {
+    "alias": [
+      "player_1001"
+    ]
+  },
+  "body": {
+    "platform": "android",
+    "notification": {
+      "android": {
+        "title": "购买成功",
+        "alert": "💎 x60 已到账 · 渠道 trade（交易通知）",
+        "channel_id": "trade",
+        "intent": {
+          "url": "petgame://order/list"
+        },
+        "extras": {
+          "scene": "ch1_trade"
+        }
+      }
+    },
+    "options": {
+      "time_to_live": 86400,
+      "third_party_channel": {
+        "distribution_new": "mtpush"
+      }
+    }
+  },
+  "request_id": "ch1_trade"
+}
